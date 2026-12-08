@@ -1,7 +1,7 @@
 # course-quiz
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757.svg)](https://github.com/tahasanhm/course-quiz)
+[![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757.svg)](https://github.com/tahasanhm/course-quiz-skill)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 
 A Claude skill that turns a course deck or curriculum file into a simple final quiz, ready for a completion certificate.
@@ -36,24 +36,18 @@ Give it a `.pptx`, `.docx`, `.pdf`, `.md` or `.txt` file. Claude reads the slide
 
 ## Install
 
-The skill lives in the `course-quiz/` folder of this repo. Copy that folder into your Claude skills folder.
-
 ### Claude Code: for all your projects
 
 macOS, Linux or Git Bash:
 
 ```bash
-git clone https://github.com/tahasanhm/course-quiz.git
-mkdir -p ~/.claude/skills
-cp -r course-quiz/course-quiz ~/.claude/skills/
+git clone https://github.com/tahasanhm/course-quiz-skill.git ~/.claude/skills/course-quiz
 ```
 
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/tahasanhm/course-quiz.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force course-quiz\course-quiz "$env:USERPROFILE\.claude\skills\"
+git clone https://github.com/tahasanhm/course-quiz-skill.git "$env:USERPROFILE\.claude\skills\course-quiz"
 ```
 
 ### Claude Code: for one project only
@@ -61,10 +55,10 @@ Copy-Item -Recurse -Force course-quiz\course-quiz "$env:USERPROFILE\.claude\skil
 Run from the project folder. Everyone who works on that project gets the skill.
 
 ```bash
-git clone https://github.com/tahasanhm/course-quiz.git /tmp/course-quiz
-mkdir -p .claude/skills
-cp -r /tmp/course-quiz/course-quiz .claude/skills/
+git clone https://github.com/tahasanhm/course-quiz-skill.git .claude/skills/course-quiz
 ```
+
+Keep the target folder name `course-quiz`, as in the commands above, so the folder matches the skill name.
 
 ### Python packages (needed once)
 
@@ -76,26 +70,23 @@ Then start a new Claude Code session and type `/course-quiz`.
 
 ### Claude app (claude.ai or desktop)
 
-1. Download `course-quiz.zip` from the [latest release](https://github.com/tahasanhm/course-quiz/releases/latest).
+1. Download `course-quiz.zip` from the [latest release](https://github.com/tahasanhm/course-quiz-skill/releases/latest).
 2. In Claude, open **Settings → Capabilities → Skills** and upload the zip.
 
-Use the release zip, not GitHub's green **Code → Download ZIP** button. That button adds an extra `course-quiz-main` folder, so Claude can't find the skill.
+Use the release zip, not GitHub's green **Code → Download ZIP** button. That button names the folder `course-quiz-skill-main`.
 
 ### Check the install
 
-Your skills folder should look like this:
+`SKILL.md` should be here:
 
 ```
 ~/.claude/skills/course-quiz/SKILL.md
 ```
 
-If `SKILL.md` is one folder deeper (`course-quiz/course-quiz/SKILL.md`), move the inner folder up one level.
-
 ### Update
 
 ```bash
-git -C course-quiz pull
-cp -r course-quiz/course-quiz ~/.claude/skills/
+git -C ~/.claude/skills/course-quiz pull
 ```
 
 ### Remove
@@ -126,7 +117,7 @@ The quiz is saved as `Final_Quiz_<Course>.docx` in the same folder as the course
 
 ## Run the scripts without Claude
 
-From the `course-quiz/` folder:
+From the skill folder:
 
 ```bash
 # 1. Pull slide text and speaker notes into a text file
@@ -157,27 +148,24 @@ python -I scripts/build_quiz_docx.py quiz.json Final_Quiz_Course.docx --expect 1
 
 `answer` is the 0-based index of the correct choice (0 = A).
 
-## Repo layout
+## Files
 
 ```
-course-quiz/                      (this repo)
+course-quiz-skill/
+├── SKILL.md                  instructions Claude follows
 ├── README.md
-├── LICENSE
-└── course-quiz/                  (the skill: copy this folder)
-    ├── SKILL.md                  instructions Claude follows
-    ├── LICENSE
-    ├── README.md
-    └── scripts/
-        ├── extract_text.py       reads .pptx / .docx / .pdf / .md / .txt
-        └── build_quiz_docx.py    builds and checks the Word quiz
+├── LICENSE                   MIT
+└── scripts/
+    ├── extract_text.py       reads .pptx / .docx / .pdf / .md / .txt
+    └── build_quiz_docx.py    builds and checks the Word quiz
 ```
 
 `.ppt` and `.doc` files aren't supported. Save them as `.pptx` or `.docx` first.
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/tahasanhm/course-quiz](https://github.com/tahasanhm/course-quiz/issues).
+Issues and pull requests are welcome at [github.com/tahasanhm/course-quiz-skill](https://github.com/tahasanhm/course-quiz-skill/issues).
 
 ## License
 
-Released under the [MIT License](LICENSE).
+MIT © 2026 Mehadi Hasan. See [LICENSE](LICENSE).
